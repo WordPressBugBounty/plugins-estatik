@@ -3,7 +3,7 @@ Contributors: Estatik
 Donate link: http://estatik.net/
 Tags: real estate, idx, MLS, listings, RETS, webAPI, property, realtor
 Requires at least: 5.4
-Tested up to: 7.1
+Tested up to: 7.1.2
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPLv2 or later
@@ -92,7 +92,6 @@ Full list of shortcodes can be found [here](https://estatik.net/estatik-plugin-d
 = Translated into: =
 
 
-
 * Italian
 * Spanish
 * French
@@ -177,7 +176,13 @@ Your listings and plugin configuration will be safe.
 
 == Changelog ==
 
-= 4.3.5 (September 9, 2026) =
+= 4.3.6 (September 22, 2026) =
+
+NEW: Security hardening and additional security improvements added (All versions)
+FIX: PDF generation failures caused by missing font files fixed (Pro & Premium)
+FIX: PDF request handling for invalid PDF parameters improved (Pro & Premium)
+
+= 4.3.5 (September 1, 2026) =
 
 FIX: Improved PDF generation performance and stability (All versions)
 NEW: Security hardening and additional security improvements (All versions)

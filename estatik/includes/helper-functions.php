@@ -1314,20 +1314,24 @@ function es_duplicate_post( $post_id ) {
 				wp_set_object_terms( $new_post_id, $post_terms, $taxonomy, false );
 			}
 
-			$meta = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id=%s", $post_id ) );
-			if ( $meta ) {
-				$sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) ";
-				foreach ( $meta as $meta_info ) {
-					$meta_key = $meta_info->meta_key;
-					if ( $meta_key == '_wp_old_slug' ) {
-						continue;
-					}
-					$meta_value      = addslashes( $meta_info->meta_value );
-					$sql_query_sel[] = "SELECT $new_post_id, '$meta_key', '$meta_value'";
-				}
-				$sql_query .= implode( " UNION ALL ", $sql_query_sel );
-				$wpdb->query( $sql_query );
-			}
+            $meta = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id=%d", $post_id ) );
+
+            if ( $meta ) {
+                $sql_query_sel = array();
+            
+                foreach ( $meta as $meta_info ) {
+                    if ( '_wp_old_slug' == $meta_info->meta_key ) {
+                        continue;
+                    }
+            
+                    $sql_query_sel[] = $wpdb->prepare( "SELECT %d, %s, %s", $new_post_id, $meta_info->meta_key, $meta_info->meta_value );
+                }
+            
+                if ( $sql_query_sel ) {
+                    $sql_query = "INSERT INTO $wpdb->postmeta (post_id, meta_key, meta_value) " . implode( " UNION ALL ", $sql_query_sel );
+                    $wpdb->query( $sql_query );
+                }
+            }
 
             if ( es_is_property( $new_post_id ) ) {
                 es_property_generate_keywords( array(), es_get_property( $new_post_id ) );

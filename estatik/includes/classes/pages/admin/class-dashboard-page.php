@@ -37,6 +37,23 @@ class Es_Dashboard_Page {
      */
     public static function get_changelog() {
         return array(
+            '4.3.6' => array(
+                'date' => _x( 'October, 1, 2026', 'changelog', 'es' ),
+                'changes' => array(
+                    array(
+                        'text' => _x( 'PDF generation failures caused by missing font files fixed (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PDF request handling for invalid PDF parameters improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Security hardening and additional security improvements added (All versions)', 'changelog', 'es' ),
+                        'label' => 'new',
+                    ),
+                ),
+            ),
             '4.3.5' => array(
                 'date' => _x( 'September, 1, 2026', 'changelog', 'es' ),
                 'changes' => array(
