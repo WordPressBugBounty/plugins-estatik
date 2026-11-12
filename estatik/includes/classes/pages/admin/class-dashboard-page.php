@@ -37,6 +37,23 @@ class Es_Dashboard_Page {
      */
     public static function get_changelog() {
         return array(
+            '4.3.7' => array(
+                'date' => _x( 'November, 10, 2026', 'changelog', 'es' ),
+                'changes' => array(
+                    array(
+                        'text' => _x( 'Avatar upload security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Template handling security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'User registration security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                ),
+            ),
             '4.3.6' => array(
                 'date' => _x( 'October, 1, 2026', 'changelog', 'es' ),
                 'changes' => array(

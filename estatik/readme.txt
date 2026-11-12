@@ -176,6 +176,13 @@ Your listings and plugin configuration will be safe.
 
 == Changelog ==
 
+= 4.3.7 (November 11, 2026) =
+
+FIX: Avatar upload security improved (All versions)
+FIX: Template handling security improved (All versions)
+FIX: User registration security improved (All versions)
+
+
 = 4.3.6 (September 22, 2026) =
 
 NEW: Security hardening and additional security improvements added (All versions)

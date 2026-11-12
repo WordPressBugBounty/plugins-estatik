@@ -140,6 +140,13 @@ class Es_Auth {
 						die;
 					}
 				} else {
+
+                    if ( ! ests( 'is_buyers_register_enabled' ) ) {
+                        es_set_flash( 'authenticate', __( 'Registration is currently disabled.', 'es' ), 'error' );
+                        wp_safe_redirect( es_get_auth_page_uri( 'login-form', wp_get_raw_referer(), $is_popup ) );
+                        die;
+                    }
+
 					do_action( "es_register_new_{$type}", array(
 						'user_login' => $email,
 						'user_pass'  => $password,
@@ -268,6 +275,13 @@ class Es_Auth {
 			}
 		} else if ( stristr( $auth_network, 'register-buttons' ) ) {
 			foreach ( $networks as $network ) {
+
+                if ( ! ests( 'is_buyers_register_enabled' ) ) {
+                    es_set_flash( 'authenticate', __( 'Registration is currently disabled.', 'es' ), 'error' );
+                    wp_safe_redirect( es_get_auth_page_uri( 'login-buttons', site_url() ) );
+                    die;
+                }
+                
 				if ( stristr( $auth_network, $network ) ) {
 					$_GET['context'] = str_replace( $network . '-', '', $auth_network );
 					$network = es_get_auth_instance( $network, es_clean( $_GET ) );

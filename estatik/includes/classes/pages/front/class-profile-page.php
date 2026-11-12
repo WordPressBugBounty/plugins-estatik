@@ -63,19 +63,31 @@ class Es_Profile_Page {
 						$response = es_success_ajax_response( sprintf( $success_template, __( 'Profile updated successfully.', 'es' ) ) );
 					}
 
-					if ( ! empty( $_FILES['avatar'] ) ) {
-						if ( ! function_exists( 'wp_handle_upload' ) ) {
-							require_once( ABSPATH . 'wp-admin/includes/image.php' );
-							require_once( ABSPATH . 'wp-admin/includes/file.php' );
-							require_once( ABSPATH . 'wp-admin/includes/media.php' );
-						}
-
-						if ( $attachment_id = media_handle_sideload( $_FILES['avatar'], -1 ) ) {
-							if ( ! $attachment_id instanceof WP_Error ) {
-								$user->save_field_value( 'avatar_id', $attachment_id );
-							}
-						}
-					}
+                    if ( isset( $_FILES['avatar']['error'] ) && UPLOAD_ERR_NO_FILE !== (int) $_FILES['avatar']['error'] ) {
+                        if ( ! function_exists( 'wp_handle_upload' ) ) {
+                            require_once( ABSPATH . 'wp-admin/includes/image.php' );
+                            require_once( ABSPATH . 'wp-admin/includes/file.php' );
+                            require_once( ABSPATH . 'wp-admin/includes/media.php' );
+                        }
+                    
+                        $avatar_file = $_FILES['avatar'];
+                    
+                        $avatar_type = ! empty( $avatar_file['tmp_name'] ) && is_string( $avatar_file['tmp_name'] ) && ! empty( $avatar_file['name'] ) && is_string( $avatar_file['name'] ) && is_uploaded_file( $avatar_file['tmp_name'] ) ? wp_check_filetype_and_ext( $avatar_file['tmp_name'], $avatar_file['name'] ) : array();
+                    
+                        if ( ! empty( $avatar_type['type'] ) && $avatar_type['type'] === wp_get_image_mime( $avatar_file['tmp_name'] ) && ! self::avatar_contains_php_code( $avatar_file['tmp_name'] ) ) {
+                            $attachment_id = media_handle_sideload( $avatar_file, -1 );
+                    
+                            if ( is_wp_error( $attachment_id ) ) {
+                                $message = sprintf( $error_template, $error_title, __( 'Unable to upload avatar.', 'es' ) );
+                                $response = es_error_ajax_response( $message . $btn );
+                            } else {
+                                $user->save_field_value( 'avatar_id', $attachment_id );
+                            }
+                        } else {
+                            $message = sprintf( $error_template, $error_title, __( 'Invalid avatar image.', 'es' ) );
+                            $response = es_error_ajax_response( $message . $btn );
+                        }
+                    }
 				} else {
 					$message = sprintf( $error_template, $error_title, __( 'Password you entered doesn\'t match.', 'es' ) );
 					$response = es_error_ajax_response( $message . $btn );
@@ -145,6 +157,45 @@ class Es_Profile_Page {
 
 		wp_die( json_encode( apply_filters( 'es_save_profile_pwd_response', $response ) ) );
 	}
+
+
+    /**
+     * Check uploaded avatar for embedded PHP code.
+     *
+     * @param string $file File path.
+     *
+     * @return bool
+     */
+    private static function avatar_contains_php_code( $file ) {
+
+        $handle = @fopen( $file, 'rb' );
+
+        if ( ! $handle ) return true;
+
+        $tail = '';
+
+        while ( ! feof( $handle ) ) {
+            $chunk = fread( $handle, 8192 );
+
+            if ( false === $chunk ) {
+                fclose( $handle );
+                return true;
+            }
+
+            $buffer = $tail . $chunk;
+
+            if ( preg_match( '~<\?(?:php|=)~i', $buffer ) ) {
+                fclose( $handle );
+                return true;
+            }
+
+            $tail = substr( $buffer, -8 );
+        }
+
+        fclose( $handle );
+
+        return false;
+    }
 }
 
 Es_Profile_Page::init();

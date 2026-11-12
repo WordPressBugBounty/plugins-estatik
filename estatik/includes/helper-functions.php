@@ -2173,17 +2173,23 @@ if ( ! function_exists( 'es_is_ajax_listing_template_allowed' ) ) {
 	 *
 	 * @return bool
 	 */
-	function es_is_ajax_listing_template_allowed( $template_path ) {
+    function es_is_ajax_listing_template_allowed( $template_path ) {
 
-		$template_path = str_replace( '\\', '/', (string) $template_path );
-		$template_path = ltrim( $template_path, '/' );
-
-		while ( strpos( $template_path, './' ) === 0 ) {
-			$template_path = substr( $template_path, 2 );
-		}
-
-		return strpos( $template_path, 'admin/' ) !== 0;
-	}
+        if ( ! is_string( $template_path ) || $template_path === '' || strpos( $template_path, "\0" ) !== false ) return false;
+    
+        $template_path = str_replace( '\\', '/', $template_path );
+    
+        if ( strpos( $template_path, '/' ) === 0 ) return false;
+        if ( preg_match( '~(^|/)\.\.(?:/|$)~', $template_path ) ) return false;
+        if ( preg_match( '~^[a-zA-Z][a-zA-Z0-9+.-]*:~', $template_path ) ) return false;
+    
+        while ( strpos( $template_path, './' ) === 0 ) {
+            $template_path = substr( $template_path, 2 );
+        }
+    
+        return $template_path !== '' && strpos( $template_path, 'admin/' ) !== 0;
+        
+    }
 }
 
 

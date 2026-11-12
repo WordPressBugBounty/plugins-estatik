@@ -221,7 +221,13 @@ if ( ! function_exists( 'es_locate_template' ) ) {
 	 * @return string
 	 */
 	function es_locate_template( $template_path ) {
-		$template_path = ltrim( str_replace( array( '../', '..\\' ), '', $template_path ), '/' );
+		if ( ! is_string( $template_path ) ) return '';
+
+        $template_path = str_replace( '\\', '/', $template_path );
+
+        if ( strpos( $template_path, "\0" ) !== false || preg_match( '~(^|/)\.\.(?:/|$)~', $template_path ) ) return '';
+
+        $template_path = ltrim( $template_path, '/' );
 
 		$plugin_templates_path  = realpath( ES_PLUGIN_PATH . DS . 'templates' . DS );
 		$parent_theme_templates_path = realpath( get_template_directory() . DS . 'estatik4' . DS );
@@ -238,15 +244,15 @@ if ( ! function_exists( 'es_locate_template' ) ) {
 			$located_template = $plugin_templates_path . DS . $template_path;
 		}
 
-		$real_template_path = realpath( $located_template );
+        $real_template_path = realpath( $located_template );
 
-		if (
-			strpos( $real_template_path, $plugin_templates_path ) !== 0 &&
-			strpos( $real_template_path, $parent_theme_templates_path ) !== 0 &&
-			strpos( $real_template_path, $child_theme_templates_path ) !== 0
-		) {
-			return '';
-		}
+        if ( ! $real_template_path || ! is_file( $real_template_path ) ) return '';
+        
+        $is_plugin_template = $plugin_templates_path && strpos( $real_template_path, $plugin_templates_path . DS ) === 0;
+        $is_parent_template = $parent_theme_templates_path && strpos( $real_template_path, $parent_theme_templates_path . DS ) === 0;
+        $is_child_template = $child_theme_templates_path && strpos( $real_template_path, $child_theme_templates_path . DS ) === 0;
+        
+        if ( ! $is_plugin_template && ! $is_parent_template && ! $is_child_template ) return '';
 
 		return apply_filters( 'es_locate_template', $real_template_path, $template_path );
 	}
@@ -269,9 +275,9 @@ if ( ! function_exists( 'es_load_template' ) ) {
 
 		global $posts, $post, $wp_did_header, $wp_query, $wp_rewrite, $wpdb, $wp_version, $wp, $id, $comment, $user_ID;
 		$args = apply_filters( 'es_template_args', $args, $template_path );
-		extract( $args );
+        extract( array_diff_key( $args, array( 'template_path' => true ) ) );
 
-		include es_locate_template( $template_path );
+        if ( $located_template = es_locate_template( $template_path ) ) include $located_template;
 	}
 }
 
