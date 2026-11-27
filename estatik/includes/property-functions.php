@@ -537,6 +537,10 @@ if ( ! function_exists( 'es_get_properties_query_args' ) ) {
             ),
         ) ) );
 
+        if ( ! is_string( $args['settings']['fields_delimiter'] ) || '' === $args['settings']['fields_delimiter'] ) {
+            $args['settings']['fields_delimiter'] = ',';
+        }
+
         $query_args = $args['query'];
         $meta_query = array();
         $tax_query = array();
@@ -712,6 +716,11 @@ if ( ! function_exists( 'es_get_properties_query_args' ) ) {
 
         foreach ( $range_fields as $range_field ) {
             if ( ! es_property_get_field_info( $range_field ) ) continue;
+
+            foreach ( array( 'from_', 'min_', 'max_' ) as $prefix ) {
+                $key = $prefix . $range_field;
+                if ( isset( $args['fields'][ $key ] ) && ! is_scalar( $args['fields'][ $key ] ) ) unset( $args['fields'][ $key ] );
+            }
 
 	        if ( isset( $args['fields'][ 'from_' . $range_field ] ) && strlen( $args['fields'][ 'from_' . $range_field ] ) ) {
 		        $meta_query[ $range_field ] = array(

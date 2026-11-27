@@ -99,7 +99,7 @@ function es_ajax_get_property_item() {
     $post_id = intval( es_post( 'post_id' ) );
     $response = array( 'status' => 'error' );
 
-    if ( $post_id && get_post_status( $post_id ) == 'publish' && get_post_type( $post_id ) == 'properties' ) {
+    if ( $post_id && get_post_status( $post_id ) == 'publish' && get_post_type( $post_id ) == 'properties' && ! post_password_required( $post_id ) ) {
         $query = new WP_Query( array(
             'post_type' => 'properties',
             'p' => $post_id
@@ -157,6 +157,7 @@ if ( ! function_exists( 'es_ajax_search_address_components' ) ) {
 				'posts_per_page' => 5,
 				'post_status' => 'publish',
 				'post_type' => 'properties',
+                'has_password' => false,
 				'meta_query' => array(
 					array(
 						'key' => 'es_property_address',
@@ -237,11 +238,11 @@ add_action( 'wp_ajax_es_save_search', 'es_ajax_save_search' );
 function es_ajax_remove_saved_search() {
     if ( wp_verify_nonce( es_get_nonce( 'nonce' ), 'es_remove_saved_search' ) ) {
         $post_id = es_decode( es_clean( filter_input(INPUT_POST, 'hash' ) ) );
-        if ( is_array( $post_id ) && ! empty( $post_id[0] ) ) {
-        	$post_id = $post_id[0];
-        }
+
+        $post_id = is_array( $post_id ) && isset( $post_id[0] ) && is_scalar( $post_id[0] ) && ctype_digit( (string) $post_id[0] ) ? absint( $post_id[0] ) : 0;
+        
         $saved_search = get_post( $post_id );
-        if ( $post_id && $saved_search->post_author == get_current_user_id() ) {
+        if ( $saved_search instanceof WP_Post && 'saved_search' === $saved_search->post_type && (int) $saved_search->post_author === get_current_user_id() ) {
             $saved_search = es_get_saved_search( $post_id );
             $saved_search->delete( true );
             $response = es_success_ajax_response( __( 'Successfully deleted.', 'es' ) );

@@ -168,8 +168,10 @@ class Es_My_Listing_Shortcode extends Es_My_Entities_Shortcode {
 	    $shortcode_name = static::get_shortcode_name();
 	    $shortcode_name = $shortcode_name[0];
 
-        return apply_filters( sprintf( "es_%s_query_args", $shortcode_name ),
-            $query, $this->_attributes, $this );
+        $query = apply_filters( sprintf( "es_%s_query_args", $shortcode_name ), $query, $this->_attributes, $this );
+        $query['has_password'] = false;
+        
+        return $query;
     }
 
     /**

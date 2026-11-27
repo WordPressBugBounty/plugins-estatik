@@ -15,10 +15,10 @@
     </div>
 
     <form action="" method="POST">
-		<?php if ( ! empty( $_GET['redirect_url'] ) ) {
+        <?php if ( ! empty( $_GET['redirect_url'] ) && is_string( $_GET['redirect_url'] ) ) {
 			es_framework_field_render( 'redirect_url', array(
 				'type' => 'hidden',
-				'value' => $_GET['redirect_url'],
+				'value' => esc_url_raw( wp_unslash( $_GET['redirect_url'] ) ),
                 'attributes' => array(
                     'id' => sprintf( '%s-%s', 'redirect_url', uniqid() ),
                 )

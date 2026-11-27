@@ -1,3 +1,10 @@
+<?php
+if ( post_password_required( get_the_ID() ) ) {
+    echo get_the_password_form( get_the_ID() );
+    return;
+}
+?>
+
 <?php do_action( 'es_before_single_wrapper', get_the_ID() ); ?>
 <div class='js-es-single es-single es-single--<?php echo ests( 'single_layout' ); ?>' data-layout="<?php echo ests( 'single_layout' ); ?>">
 	<?php do_action( 'es_property_breadcrumbs', get_the_ID() ); ?>

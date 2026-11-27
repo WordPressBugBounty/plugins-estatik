@@ -37,6 +37,35 @@ class Es_Dashboard_Page {
      */
     public static function get_changelog() {
         return array(
+            '4.3.8' => array(
+                'date' => _x( 'November, 25, 2026', 'changelog', 'es' ),
+                'changes' => array(
+                    array(
+                        'text' => _x( 'AJAX request security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Search functionality security enhanced (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Additional XSS protection improvements (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Data validation and sanitization improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Agent profile security and access controls improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Access restrictions for password-protected properties improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                ),
+            ),
             '4.3.7' => array(
                 'date' => _x( 'November, 10, 2026', 'changelog', 'es' ),
                 'changes' => array(

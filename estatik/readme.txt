@@ -3,7 +3,7 @@ Contributors: Estatik
 Donate link: http://estatik.net/
 Tags: real estate, idx, MLS, listings, RETS, webAPI, property, realtor
 Requires at least: 5.4
-Tested up to: 7.1.2
+Tested up to: 7.1.5
 Requires PHP: 5.6
 Stable tag: trunk
 License: GPLv2 or later
@@ -175,6 +175,15 @@ Your listings and plugin configuration will be safe.
 
 
 == Changelog ==
+
+= 4.3.8 (November 25, 2026) =
+
+FIX: AJAX request security improved (All versions)  
+FIX: Search functionality security enhanced (All versions)  
+FIX: Additional XSS protection improvements (All versions)  
+FIX: Data validation and sanitization improved (All versions)  
+FIX: Agent profile security and access controls improved (Pro & Premium)  
+FIX: Access restrictions for password-protected properties improved (All versions) (Reported by Respect)
 
 = 4.3.7 (November 11, 2026) =
 

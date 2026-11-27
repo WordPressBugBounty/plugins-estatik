@@ -1214,16 +1214,21 @@ add_action( 'pmxi_saved_post', 'es_pmxi_save_address_components', 10, 1 );
  * @param $wp_query WP_Query
  */
 function es_set_entities_per_page_query( $wp_query ) {
-	$post_types = es_builders_supported_post_types();
+    $post_types = es_builders_supported_post_types();
 
-	if ( ! is_admin() ) {
-		foreach ( $post_types as $post_type ) {
-			if ( $wp_query->is_post_type_archive( $post_type ) && $wp_query->is_main_query() ) {
-				$name = $post_type == 'properties' ? 'properties_per_page' : 'agency_agents_per_page';
-				$wp_query->set( 'posts_per_page', ests( $name ) );
-			}
-		}
-	}
+    if ( ! is_admin() && $wp_query->is_main_query() ) {
+        
+        if ( $wp_query->is_post_type_archive( 'properties' ) || $wp_query->is_tax( get_object_taxonomies( 'properties' ) ) ) {
+            $wp_query->set( 'has_password', false );
+        }
+
+        foreach ( $post_types as $post_type ) {
+            if ( $wp_query->is_post_type_archive( $post_type ) ) {
+                $name = $post_type == 'properties' ? 'properties_per_page' : 'agency_agents_per_page';
+                $wp_query->set( 'posts_per_page', ests( $name ) );
+            }
+        }
+    }
 }
 add_action( 'pre_get_posts', 'es_set_entities_per_page_query', 20 );
 

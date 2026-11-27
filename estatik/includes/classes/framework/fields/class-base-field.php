@@ -225,17 +225,19 @@ abstract class Es_Framework_Base_Field {
 		$type = ! empty( $field_config['type'] ) ? $field_config['type'] : '';
 
 		foreach ( $options as $attr_name => $attr_value ) {
+            if ( ! is_string( $attr_name ) || ! preg_match( '/^[a-zA-Z0-9_-]+$/', $attr_name ) ) continue;
 			if ( is_string( $attr_value ) || is_numeric( $attr_value ) ) {
 				if ( ! $attr_value && $type != 'select' && in_array( $attr_name, array( 'required', 'multiple', 'readonly', 'disabled' ) ) ) continue;
 
 				$str .= $attr_name . '=' . '"' . esc_attr( $attr_value ) . '" ';
 			}
 
-			if ( is_array( $attr_value ) ) {
-				foreach ( $attr_value as $attr_in_key => $attr_in_value ) {
-					$str .= $attr_name . '-' . $attr_in_key . '=' . '"' . esc_attr( $attr_in_value ) . '" ';
-				}
-			}
+            if ( is_array( $attr_value ) ) {
+                foreach ( $attr_value as $attr_in_key => $attr_in_value ) {
+                    if ( ! preg_match( '/^[a-zA-Z0-9_-]+$/', (string) $attr_in_key ) ) continue;
+                    $str .= $attr_name . '-' . $attr_in_key . '=' . '"' . esc_attr( $attr_in_value ) . '" ';
+                }
+            }
 		}
 
 		return $str;

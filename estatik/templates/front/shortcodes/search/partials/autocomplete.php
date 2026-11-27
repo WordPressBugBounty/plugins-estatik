@@ -13,7 +13,7 @@
                 <?php if ( ! empty( $addresses ) ) : ?>
                     <?php foreach ( $addresses as $term_id => $address ) : ?>
                         <li class="es-address-list__item es-address-list__item--<?php echo $term_id; ?>">
-                            <a href="" class="js-autocomplete-item" data-query="<?php echo esc_attr( $address ); ?>"><span class="es-icon es-icon_marker"></span><?php echo $address; ?></a>
+                            <a href="" class="js-autocomplete-item" data-query="<?php echo esc_attr( $address ); ?>"><span class="es-icon es-icon_marker"></span><?php echo esc_html( $address ); ?></a>
                         </li>
                     <?php endforeach; ?>
                 <?php endif; ?>
@@ -21,7 +21,7 @@
 		            <?php foreach ( $posts as $post ) :
                         $address = es_get_the_field( 'address', $post->ID ); ?>
                         <li class="es-address-list__item es-address-list__post-item--<?php echo $post->ID; ?>">
-                            <a href="" class="js-autocomplete-item" data-query="<?php echo esc_attr( $address ); ?>"><span class="es-icon es-icon_marker"></span><?php echo $address; ?></a>
+                            <a href="" class="js-autocomplete-item" data-query="<?php echo esc_attr( $address ); ?>"><span class="es-icon es-icon_marker"></span><?php echo esc_html( $address ); ?></a>
                         </li>
 		            <?php endforeach; ?>
 	            <?php endif; ?>
@@ -38,7 +38,7 @@
                 <ul>
                     <?php foreach ( $recent as $term_id => $address ) : ?>
                         <li class="es-address-list__item es-address-list__item--<?php echo $term_id; ?>">
-                            <a href=""><span class="es-icon es-icon_marker"></span><?php echo $address; ?></a>
+                            <a href=""><span class="es-icon es-icon_marker"></span><?php echo esc_html( $address ); ?></a>
                         </li>
                     <?php endforeach; ?>
                 </ul>

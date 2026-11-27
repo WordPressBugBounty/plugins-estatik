@@ -774,6 +774,9 @@ function es_get_entity_default_fields( $entity ) {
 	} else if ( 'user' == $entity ) {
 	    $entity = es_get_user_entity( -1 );
 	    $fields = $entity::get_default_fields();
+    } else if ( 'saved_search' == $entity ) {
+        $saved_search = es_get_saved_search();
+        $fields = $saved_search::get_default_fields();
     }
 
 	return apply_filters( 'es_get_entity_default_fields', $fields, $entity );
@@ -2217,4 +2220,5 @@ if ( ! function_exists( 'es_fields_builder_sanitize_field_data' ) ) {
 
 		return $field_data;
 	}
+
 }

@@ -28,7 +28,7 @@ $have_posts = false; ?>
 					<?php endif; ?>
 					<?php if ( $query_string = $saved_search->get_formatted_query_string() ) : ?>
                         <div class="es-saved-search__query">
-							<?php echo $query_string; ?>
+                            <?php echo wp_kses_post( $query_string ); ?>
                         </div>
 					<?php endif; ?>
 					<?php do_action( 'es_saved_search_after_query', get_the_ID() ); ?>
@@ -38,7 +38,7 @@ $have_posts = false; ?>
 							<?php _e( 'Remove', 'es' ); ?>
                         </a>
 						<?php if ( ( $search_url = es_get_search_page_url() ) && ( $search_data = $saved_search->search_data ) ) : ?>
-                            <a target="_blank" href="<?php echo add_query_arg( $search_data, $search_url ); ?>" class="es-btn es-btn--secondary">
+                            <a target="_blank" href="<?php echo esc_url( add_query_arg( $search_data, $search_url ) ); ?>" class="es-btn es-btn--secondary">
                                 <span class="es-icon es-icon_search"></span>
 								<?php _e( 'Search results', 'es' ); ?>
                             </a>
