@@ -7,8 +7,10 @@
 if ( ! empty( $attachments_ids ) ) : ?>
     <div class="es-documents">
         <?php foreach ( $attachments_ids as $attachment_id ) :
-            $filename = basename( get_attached_file( $attachment_id ) );
-            $filesize = size_format( filesize( get_attached_file( $attachment_id ) ), 2 );
+            $file = get_attached_file( $attachment_id );
+            $filename = basename( $file );
+            // Remote attachments (e.g. MLS images) store a URL instead of a local file path.
+            $filesize = $file && is_file( $file ) ? size_format( filesize( $file ), 2 ) : '';
             $caption = wp_get_attachment_caption( $attachment_id ); ?>
             <div class="es-document">
                 <span class="es-icon es-icon_file"></span>

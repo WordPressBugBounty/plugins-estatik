@@ -281,6 +281,86 @@ if ( ! function_exists( 'es_load_template' ) ) {
 	}
 }
 
+if ( ! function_exists( 'es_is_block_theme' ) ) {
+
+	/**
+	 * Check if the active theme is a block theme without classic header.php.
+	 *
+	 * Block themes render their header and footer with template parts, so get_header() and
+	 * get_footer() fall back to the deprecated WordPress theme-compat templates there.
+	 *
+	 * @return bool
+	 */
+	function es_is_block_theme() {
+		// locate_template() falls back to wp-includes/theme-compat, so check the theme folders directly.
+		$has_header = file_exists( get_stylesheet_directory() . '/header.php' ) || file_exists( get_template_directory() . '/header.php' );
+		$is_block_theme = function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() && ! $has_header;
+
+		return (bool) apply_filters( 'es_is_block_theme', $is_block_theme );
+	}
+}
+
+if ( ! function_exists( 'es_get_header' ) ) {
+
+	/**
+	 * Display site header in plugin page templates.
+	 *
+	 * @return void
+	 */
+	function es_get_header() {
+		if ( es_is_block_theme() ) {
+			es_load_template( 'front/partials/block-theme-header.php' );
+		} else {
+			get_header();
+		}
+	}
+}
+
+if ( ! function_exists( 'es_get_footer' ) ) {
+
+	/**
+	 * Display site footer in plugin page templates.
+	 *
+	 * @return void
+	 */
+	function es_get_footer() {
+		if ( es_is_block_theme() ) {
+			es_load_template( 'front/partials/block-theme-footer.php' );
+		} else {
+			get_footer();
+		}
+	}
+}
+
+if ( ! function_exists( 'es_get_block_template_part' ) ) {
+
+	/**
+	 * Return rendered block theme template part (header, footer).
+	 *
+	 * Each part is rendered once, so it can be rendered before wp_head() and printed later.
+	 *
+	 * @param $slug string
+	 *    Template part slug.
+	 *
+	 * @return string
+	 */
+	function es_get_block_template_part( $slug ) {
+		static $parts = array();
+
+		if ( ! isset( $parts[ $slug ] ) ) {
+			$attributes = array(
+				'slug' => $slug,
+				'theme' => get_stylesheet(),
+				'tagName' => $slug,
+			);
+
+			$parts[ $slug ] = do_blocks( sprintf( '<!-- wp:template-part %s /-->', wp_json_encode( $attributes ) ) );
+		}
+
+		return $parts[ $slug ];
+	}
+}
+
 if ( ! function_exists( 'es_get_settings_container' ) ) {
 
 	/**

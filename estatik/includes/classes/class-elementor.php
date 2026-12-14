@@ -19,6 +19,7 @@ class Es_Elementor_Init {
 		add_action( 'elementor/editor/before_enqueue_scripts', array( 'Es_Assets', 'register_global_assets' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( 'Es_Assets', 'admin_assets' ) );
         add_action( 'elementor/editor/before_enqueue_scripts', array( 'Es_Elementor_Init', 'enqueue_assets' ) );
+        add_action( 'elementor/preview/enqueue_scripts', array( 'Es_Assets', 'enqueue_map_assets' ) );
         add_filter( 'elementor/widgets/black_list', array( 'Es_Elementor_Init', 'widgets_black_list' ) );
 		add_action( 'elementor/documents/register', array( 'Es_Elementor_Init', 'register_document_type' ) );
 		add_action( 'elementor/db/before_save', array( 'Es_Elementor_Init', 'save_temp_post_content' ) );

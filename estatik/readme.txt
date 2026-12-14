@@ -3,8 +3,8 @@ Contributors: Estatik
 Donate link: http://estatik.net/
 Tags: real estate, idx, MLS, listings, RETS, webAPI, property, realtor
 Requires at least: 5.4
-Tested up to: 7.1.5
-Requires PHP: 5.6
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -176,6 +176,19 @@ Your listings and plugin configuration will be safe.
 
 == Changelog ==
 
+= 4.3.9 (December 11, 2026) =
+
+FIX: Google Maps scripts are now loaded only on pages with a map (All versions)  
+NEW: Filter es_load_map_assets_on_all_pages added to load Google Maps scripts on all pages (All versions)  
+FIX: Property archive layout on block themes fixed (All versions)  
+FIX: PHP warning in the property documents list for remote files fixed (All versions)  
+FIX: Required PHP version in readme updated to 7.4 (All versions)  
+FIX: PHP 8.1+ deprecation notices fixed (Pro & Premium)  
+FIX: mPDF library updated to 8.3.2 (Pro & Premium)  
+FIX: PDF temporary files moved from the plugin folder to uploads (Pro & Premium)  
+FIX: MLS number and agent details are now sent to HubSpot (Pro & Premium)  
+FIX: Import of MLS images with long URLs fixed (Premium)
+
 = 4.3.8 (November 25, 2026) =
 
 FIX: AJAX request security improved (All versions)  
@@ -190,7 +203,6 @@ FIX: Access restrictions for password-protected properties improved (All version
 FIX: Avatar upload security improved (All versions)
 FIX: Template handling security improved (All versions)
 FIX: User registration security improved (All versions)
-
 
 = 4.3.6 (September 22, 2026) =
 

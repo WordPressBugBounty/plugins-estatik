@@ -1,5 +1,5 @@
 <?php $template = get_option( 'template' );
-get_header(); ?>
+es_get_header(); ?>
 
 <div class="wrap">
     <div id="primary" class="content-area">
@@ -27,4 +27,4 @@ get_header(); ?>
         </aside><!-- .sidebar .widget-area -->
     <?php endif; ?>
 </div>
-<?php get_footer();
+<?php es_get_footer();

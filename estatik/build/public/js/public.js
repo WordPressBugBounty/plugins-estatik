@@ -279,7 +279,11 @@
      * @param zoom
      */
     function initMap( map, lon, lat, zoom ) {
-        if ( lat && lon && map && typeof google !== 'undefined' && typeof google.maps !== 'undefined' ) {
+        if ( ! lat || ! lon || ! map ) return;
+
+        loadMapScripts( function() {
+            if ( typeof google === 'undefined' || typeof google.maps === 'undefined' ) return;
+
             // Initialize google map.
             zoom = zoom || 16;
 
@@ -297,10 +301,61 @@
             } );
 
             window.EstatikSingleMap = map_instance;
-        }
+        } );
     }
 
     window.esInitMap = initMap;
+
+    var mapScriptsLoader;
+
+    /**
+     * Load Google Maps scripts if the page was loaded without them.
+     *
+     * Map scripts are enqueued only on pages with a map. If the map is shown later
+     * (half map layout switcher, map popup, request form phone code), the scripts are loaded here.
+     *
+     * @param callback
+     */
+    function loadMapScripts( callback ) {
+        if ( typeof google !== 'undefined' && typeof google.maps !== 'undefined' ) {
+            callback();
+            return;
+        }
+
+        if ( ! mapScriptsLoader ) {
+            mapScriptsLoader = $.Deferred();
+
+            var scripts = typeof Estatik.settings !== 'undefined' && Estatik.settings.map_scripts ? Estatik.settings.map_scripts.slice() : [];
+
+            var loadNext = function() {
+                var src = scripts.shift();
+
+                if ( ! src ) {
+                    mapScriptsLoader.resolve();
+                    return;
+                }
+
+                var script = document.createElement( 'script' );
+                script.src = src;
+                script.onerror = loadNext;
+
+                if ( src.indexOf( 'callback=esMapScriptsLoaded' ) !== -1 ) {
+                    // Google Maps API is ready when it calls the callback.
+                    window.esMapScriptsLoaded = loadNext;
+                } else {
+                    script.onload = loadNext;
+                }
+
+                document.body.appendChild( script );
+            };
+
+            loadNext();
+        }
+
+        mapScriptsLoader.done( callback );
+    }
+
+    window.esLoadMapScripts = loadMapScripts;
 
     /**
      * Resize recaptcha.
@@ -608,30 +663,38 @@
             } else {
                 setRequestFormPhoneCode( Estatik.settings.country );
 
-                if ( typeof google !== 'undefined' && typeof google.hasOwnProperty( 'maps' ) && navigator.geolocation ) {
+                var map_available = ( typeof google !== 'undefined' && typeof google.maps !== 'undefined' ) ||
+                    ( Estatik.settings.map_scripts && Estatik.settings.map_scripts.length );
+
+                if ( map_available && navigator.geolocation ) {
                     navigator.geolocation.getCurrentPosition( function( position ) {
                         var location = { lat: +position.coords.latitude, lng: position.coords.longitude };
 
-                        if ( ! location.lat || typeof google.maps.Geocoder == 'undefined' ) return;
+                        if ( ! location.lat ) return;
 
-                        var geocoder = new google.maps.Geocoder();
+                        // Google Maps scripts are loaded only if the visitor shared the location.
+                        loadMapScripts( function() {
+                            if ( typeof google === 'undefined' || typeof google.maps === 'undefined' || typeof google.maps.Geocoder == 'undefined' ) return;
 
-                        geocoder.geocode( { location: location }, function( results, status ) {
-                            if ( status === 'OK' && results.hasOwnProperty( 0 ) ) {
-                                var country_code = results[0].address_components.find( function( element ) {
-                                    var types = element.types;
+                            var geocoder = new google.maps.Geocoder();
 
-                                    for ( var i in types ) {
-                                        if ( types[i] === 'country' ) {
-                                            return element;
+                            geocoder.geocode( { location: location }, function( results, status ) {
+                                if ( status === 'OK' && results.hasOwnProperty( 0 ) ) {
+                                    var country_code = results[0].address_components.find( function( element ) {
+                                        var types = element.types;
+
+                                        for ( var i in types ) {
+                                            if ( types[i] === 'country' ) {
+                                                return element;
+                                            }
                                         }
-                                    }
-                                } );
+                                    } );
 
-                                if ( country_code ) {
-                                    setRequestFormPhoneCode( country_code.short_name );
+                                    if ( country_code ) {
+                                        setRequestFormPhoneCode( country_code.short_name );
+                                    }
                                 }
-                            }
+                            } );
                         } );
                     } );
                 }

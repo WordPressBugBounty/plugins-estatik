@@ -37,6 +37,51 @@ class Es_Dashboard_Page {
      */
     public static function get_changelog() {
         return array(
+            '4.3.9' => array(
+                'date' => _x( 'December, 11, 2026', 'changelog', 'es' ),
+                'changes' => array(
+                    array(
+                        'text' => _x( 'Google Maps scripts are now loaded only on pages with a map (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Filter es_load_map_assets_on_all_pages added to load Google Maps scripts on all pages (All versions)', 'changelog', 'es' ),
+                        'label' => 'new',
+                    ),
+                    array(
+                        'text' => _x( 'Property archive layout on block themes fixed (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PHP warning in the property documents list for remote files fixed (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Required PHP version in readme updated to 7.4 (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PHP 8.1+ deprecation notices fixed (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'mPDF library updated to 8.3.2 (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PDF temporary files moved from the plugin folder to uploads (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'MLS number and agent details are now sent to HubSpot (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Import of MLS images with long URLs fixed (Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                ),
+            ),
             '4.3.8' => array(
                 'date' => _x( 'November, 25, 2026', 'changelog', 'es' ),
                 'changes' => array(

@@ -20,6 +20,8 @@ class Es_Property_Single_Map_Shortcode extends Es_Shortcode {
                             data-latitude='" . esc_attr( $property->latitude ) . "'
                             data-longitude='" . esc_attr( $property->longitude ) . "'></div>";
 
+				Es_Assets::enqueue_map_assets();
+
 				return apply_filters( 'es_property_single_map_content', $content, $attr );
 			}
 		}

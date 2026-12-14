@@ -27,6 +27,10 @@ class Es_My_Listing_Shortcode extends Es_My_Entities_Shortcode {
 
 	    $attr = $this->get_attributes();
 
+	    if ( 'half_map' == $attr['layout'] && empty( $attr['_ajax_mode'] ) ) {
+		    Es_Assets::enqueue_map_assets();
+	    }
+
         // Set template when load listings via ajax.
 	    $template = $attr['_ajax_mode'] ? 'front/property/listings.php' : 'front/shortcodes/my-listings.php';
 

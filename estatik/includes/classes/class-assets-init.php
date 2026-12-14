@@ -98,7 +98,7 @@ class Es_Assets {
 		if ( ests( 'google_api_key' ) ) {
 			$api_deps = array();
 
-			wp_register_script( 'es-googlemap-popup', $public . '/js/gm-popup.min.js', array(), Estatik::get_version() );
+			wp_register_script( 'es-googlemap-popup', $public . '/js/gm-popup.min.js', array( 'es-googlemap-api' ), Estatik::get_version() );
 			wp_register_script( 'es-googlemap-clusters-api', $public . '/js/markerclusterer.min.js', array(), Estatik::get_version() );
 
 			if ( ests( 'is_clusters_enabled' ) ) {
@@ -122,7 +122,10 @@ class Es_Assets {
 		wp_register_script( 'es-magnific', $common . '/magnific-popup/jquery.magnific-popup.min.js', array( 'jquery' ), Estatik::get_version() );
 		wp_register_style( 'es-magnific', $common . '/magnific-popup/magnific-popup.min.css', array(), Estatik::get_version() );
 
-		if ( ests( 'google_api_key' ) ) {
+		// Google Maps is loaded only on pages that display a map, see Es_Assets::enqueue_map_assets().
+		$load_map_assets = ests( 'google_api_key' ) && apply_filters( 'es_load_map_assets_on_all_pages', false );
+
+		if ( $load_map_assets ) {
 //			$public_deps[] = 'es-googlemap-osm';
 			$public_deps[] = 'es-googlemap-api';
 		}
@@ -132,7 +135,7 @@ class Es_Assets {
 		$public_deps[] = 'es-select2';
 		$public_deps[] = 'es-slick';
 
-		if ( ests( 'google_api_key' ) ) {
+		if ( $load_map_assets ) {
 			$public_deps[] = 'es-googlemap-popup';
 		}
 
@@ -185,6 +188,7 @@ class Es_Assets {
 				'hfm_toggle_sidebar' => true,
 				'hfm_toggle_sidebar_selector' => '#right-sidebar, #left-sidebar, .sidebar, #sidebar, #secondary, .js-es-hfm-sidebar-toggle',
 				'is_rtl' => is_rtl(),
+				'map_scripts' => self::get_map_scripts(),
 			)
 		);
 
@@ -455,6 +459,60 @@ class Es_Assets {
 			wp_add_inline_style( 'es-frontend', $fonts_style_css );
 		}
 		wp_add_inline_style( 'es-frontend', $styles );
+	}
+
+	/**
+	 * Enqueue Google Maps scripts on the page that displays a map.
+	 *
+	 * Called while the map is rendered (single property map, half map listings), so on most
+	 * pages the scripts are printed in the footer. Other maps load the scripts by JS when
+	 * they are shown (see loadMapScripts in public.js).
+	 *
+	 * @return void
+	 */
+	public static function enqueue_map_assets() {
+		if ( ! ests( 'google_api_key' ) ) return;
+
+		wp_enqueue_script( 'es-googlemap-api' );
+		wp_enqueue_script( 'es-googlemap-popup' );
+	}
+
+	/**
+	 * Return Google Maps scripts URLs.
+	 *
+	 * Used by JS to load the scripts when the map is shown on the page without it
+	 * (half map layout switcher, map popup, request form phone code by geolocation).
+	 *
+	 * @return array
+	 */
+	public static function get_map_scripts() {
+		$scripts = array();
+
+		if ( ! ests( 'google_api_key' ) ) return $scripts;
+
+		$handles = array( 'es-googlemap-api', 'es-googlemap-popup' );
+
+		if ( ests( 'is_clusters_enabled' ) ) {
+			array_unshift( $handles, 'es-googlemap-clusters-api' );
+		}
+
+		$wp_scripts = wp_scripts();
+
+		foreach ( $handles as $handle ) {
+			if ( empty( $wp_scripts->registered[ $handle ] ) ) continue;
+
+			$script = $wp_scripts->registered[ $handle ];
+			$src = $script->ver ? add_query_arg( 'ver', $script->ver, $script->src ) : $script->src;
+
+			if ( 'es-googlemap-api' == $handle ) {
+				// Google Maps API is ready when the callback is called.
+				$src = add_query_arg( 'callback', 'esMapScriptsLoaded', $src );
+			}
+
+			$scripts[] = apply_filters( 'script_loader_src', $src, $handle );
+		}
+
+		return $scripts;
 	}
 
 	/**

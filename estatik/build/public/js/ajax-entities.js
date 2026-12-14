@@ -877,7 +877,9 @@
             Properties.halfMapInstances[ hash.getValue( 'loop_uid' ) ] = map_instance;
 
             if ( map_instance ) {
-                map_instance.init();
+                window.esLoadMapScripts( function() {
+                    map_instance.init();
+                } );
                 toggleSidebar( 'half_map', 'listings' );
             }
         } );
@@ -949,7 +951,10 @@
                     Properties.halfMapInstances[ loop_id ] = map_instance;
 
                     if ( map_instance ) {
-                        map_instance.init();
+                        // Google Maps scripts are loaded here if the page was loaded without the map.
+                        window.esLoadMapScripts( function() {
+                            map_instance.init();
+                        } );
                     }
 
                     layout = Estatik.settings.grid_layout;
