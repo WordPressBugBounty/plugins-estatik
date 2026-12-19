@@ -15,7 +15,7 @@ $main_fields_active = ! empty( $attributes['main_fields'] ) && ! empty( $attribu
 
 if ( $collapsed_fields_active || $main_fields_active || ! empty( $attributes['is_address_search_enabled'] ) ) : ?>
 
-    <div class="<?php echo $container_classes; ?>" id="es-search--<?php echo $uniqid; ?>">
+    <div class="<?php echo esc_attr( $container_classes ); ?>" id="es-search--<?php echo $uniqid; ?>">
         <form action="<?php echo $search_page_uri; ?>" role="search" method="get">
 
         <?php do_action( 'es_search_form_start', 'simple' ); ?>

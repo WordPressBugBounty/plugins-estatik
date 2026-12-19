@@ -196,7 +196,7 @@ $name_disabled = ! empty( $field['fb_settings']['disable_name_edit'] ); ?>
         <div class="es-row es-fields-builder-form__manage-item" style="margin-top: 50px;">
 			<?php if ( empty( $field['fb_settings']['disable_deletion'] ) ) : ?>
                 <div class="es-col-6 es-center">
-                    <a href="#" data-section-machine-name="<?php echo $field['section_machine_name']; ?>" data-field-label="<?php echo $field['label']; ?>" data-machine-name="<?php echo $field['machine_name']; ?>" class="js-es-fields-list__item-delete">
+                    <a href="#" data-section-machine-name="<?php echo esc_attr( ! empty( $field['section_machine_name'] ) ? $field['section_machine_name'] : $section_machine_name ); ?>" data-field-label="<?php echo esc_attr( ! empty( $field['label'] ) ? $field['label'] : $field['machine_name'] ); ?>" data-machine-name="<?php echo esc_attr( $field['machine_name'] ); ?>" class="js-es-fields-list__item-delete">
 						<?php _e( 'Delete field', 'es' ); ?>
                     </a>
                 </div>

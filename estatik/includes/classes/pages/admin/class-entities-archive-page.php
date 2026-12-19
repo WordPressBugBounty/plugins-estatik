@@ -148,6 +148,14 @@ abstract class Es_Entities_Archive_Page {
 			$posts_ids = ! empty( $_GET['post_ids'] ) ? $_GET['post_ids'] : array();
 			$posts_ids = is_array( $posts_ids ) ? $posts_ids : explode( ',', $_GET['post_ids'] );
 			$posts_ids = es_clean( $posts_ids );
+			$requested_ids = $posts_ids;
+
+			// Every archive page registers this handler: each one handles only the posts of its own post type.
+			$posts_ids = static::get_action_posts_ids( $posts_ids );
+
+			if ( $requested_ids && ! $posts_ids ) {
+				return;
+			}
 
 			$post_type = get_post_type_object( static::get_post_type_name() );
 
@@ -163,7 +171,9 @@ abstract class Es_Entities_Archive_Page {
 					case 'copy':
 						if ( current_user_can( $post_type->cap->create_posts ) ) {
 							foreach ( $posts_ids as $post_id ) {
-								es_duplicate_post( $post_id );
+								if ( current_user_can( 'edit_post', $post_id ) ) {
+									es_duplicate_post( $post_id );
+								}
 							}
 						}
 						break;
@@ -171,7 +181,7 @@ abstract class Es_Entities_Archive_Page {
 					case 'publish':
 					case 'draft':
 						foreach ( $posts_ids as $post_id ) {
-							if ( current_user_can( $post_type->cap->publish_posts ) ) {
+							if ( current_user_can( $post_type->cap->publish_posts ) && current_user_can( 'edit_post', $post_id ) ) {
 								wp_update_post( array(
 									'ID' => $post_id,
 									'post_status' => $action
@@ -186,6 +196,27 @@ abstract class Es_Entities_Archive_Page {
 
 			wp_safe_redirect( wp_get_raw_referer() ); die;
 		}
+	}
+
+	/**
+	 * Return the requested posts IDs that belong to the archive post type.
+	 *
+	 * @param $posts_ids array
+	 *
+	 * @return int[]
+	 */
+	public static function get_action_posts_ids( $posts_ids ) {
+		$result = array();
+
+		foreach ( (array) $posts_ids as $post_id ) {
+			$post_id = is_scalar( $post_id ) ? intval( $post_id ) : 0;
+
+			if ( $post_id && get_post_type( $post_id ) == static::get_post_type_name() ) {
+				$result[] = $post_id;
+			}
+		}
+
+		return $result;
 	}
 
 	/**

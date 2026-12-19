@@ -8,7 +8,7 @@
 ?>
 <div class="es-listings-filter js-es-listings-filter">
     <?php if ( ! empty( $args['show_page_title'] ) && $query->found_posts ) : ?>
-        <span class="es-title"><?php echo $args['page_title']; ?></span>
+        <span class="es-title"><?php echo esc_html( $args['page_title'] ); ?></span>
     <?php endif; ?>
 
     <?php if ( ! empty( $args['show_total'] ) && $query->found_posts ) : ?>

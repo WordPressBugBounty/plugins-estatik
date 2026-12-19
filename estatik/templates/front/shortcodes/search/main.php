@@ -16,14 +16,14 @@ $main_fields_active = ! empty( $attributes['main_fields'] ) && ! empty( $attribu
 if ( $collapsed_fields_active || $main_fields_active || ! empty( $attributes['is_address_search_enabled'] ) ) : ?>
 <style>
     #es-search--<?php echo $uniqid; ?> {
-        padding: <?php echo $attributes['padding']; ?>;
+        padding: <?php echo preg_replace( '/[;{}<>\\\\]/', '', $attributes['padding'] ); ?>;
         <?php if ( ! empty( $attributes['background'] ) ) : ?>
-            background: <?php echo $attributes['background']; ?>;
+            background: <?php echo preg_replace( '/[;{}<>\\\\]/', '', $attributes['background'] ); ?>;
         <?php endif; ?>
     }
 </style>
 
-<div class="<?php echo $container_classes; ?>" id="es-search--<?php echo $uniqid; ?>" data-same-price="<?php echo ests( 'is_same_price_for_categories_enabled' ); ?>">
+<div class="<?php echo esc_attr( $container_classes ); ?>" id="es-search--<?php echo $uniqid; ?>" data-same-price="<?php echo ests( 'is_same_price_for_categories_enabled' ); ?>">
     <form action="<?php echo $search_page_uri; ?>" role="search" method="get">
 
         <?php do_action( 'es_search_form_start', 'main' ); ?>

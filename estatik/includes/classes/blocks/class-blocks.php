@@ -48,6 +48,48 @@ final class Es_Blocks_List {
         // Editor-only assets.
         add_action( 'enqueue_block_editor_assets', [ __CLASS__, 'enqueue_editor_scripts' ] );
         add_action( 'enqueue_block_editor_assets', [ __CLASS__, 'enqueue_editor_assets' ], 50 );
+
+        // Output of plugin blocks must not be parsed as shortcodes.
+        add_filter( 'render_block', [ __CLASS__, 'escape_shortcode_brackets' ], 10, 2 );
+    }
+
+    /**
+     * Encode square brackets in the output of plugin blocks.
+     *
+     * WordPress runs do_shortcode() on the post content after the blocks are rendered,
+     * so brackets in values that a block reflects from the request would be parsed as
+     * shortcodes. Brackets outside <script> and <style> are replaced with HTML entities,
+     * which the browser shows (and reads in attribute values) as the same characters.
+     *
+     * @param string $block_content Rendered block HTML.
+     * @param array  $block         Parsed block.
+     *
+     * @return string
+     */
+    public static function escape_shortcode_brackets( $block_content, $block ) {
+
+        if ( ! is_string( $block_content ) || false === strpos( $block_content, '[' ) ) {
+            return $block_content;
+        }
+
+        if ( empty( $block['blockName'] ) || 0 !== strpos( $block['blockName'], 'es/' ) ) {
+            return $block_content;
+        }
+
+        $parts = preg_split( '#(<script\b.*?</script>|<style\b.*?</style>)#is', $block_content, -1, PREG_SPLIT_DELIM_CAPTURE );
+
+        if ( ! is_array( $parts ) ) {
+            $parts = [ $block_content ];
+        }
+
+        foreach ( $parts as $index => $part ) {
+            // Even indexes are HTML, odd indexes are the captured <script> / <style> elements.
+            if ( 0 === $index % 2 ) {
+                $parts[ $index ] = str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], $part );
+            }
+        }
+
+        return implode( '', $parts );
     }
 
     /**

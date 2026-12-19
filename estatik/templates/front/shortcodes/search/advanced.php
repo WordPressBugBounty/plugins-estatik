@@ -8,7 +8,7 @@
  * @var $search_page_id int
  */
 ?>
-<div class="<?php echo $container_classes; ?>">
+<div class="<?php echo esc_attr( $container_classes ); ?>">
     <form action="<?php echo $search_page_uri; ?>" role="search" method="get">
         <input type="hidden" name="es" value="1"/>
 

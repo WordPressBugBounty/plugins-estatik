@@ -245,7 +245,7 @@ class Es_Auth {
 			$network = str_replace( '-login-buttons', '', $auth_network );
 			$_GET['context'] = 'login-buttons';
 
-			if ( in_array( $network, $networks ) && ( $network = es_get_auth_instance( $network, es_clean( $_GET ) ) ) ) {
+			if ( in_array( $network, $networks ) && ( $network = es_get_auth_instance( $network, static::get_social_login_request_data() ) ) ) {
 				try {
 					$email = $network->get_user_email();
 					$config = $network->get_config();
@@ -284,7 +284,7 @@ class Es_Auth {
                 
 				if ( stristr( $auth_network, $network ) ) {
 					$_GET['context'] = str_replace( $network . '-', '', $auth_network );
-					$network = es_get_auth_instance( $network, es_clean( $_GET ) );
+					$network = es_get_auth_instance( $network, static::get_social_login_request_data() );
 					$config = $network->get_config();
 
 					try {
@@ -310,6 +310,27 @@ class Es_Auth {
 
 		wp_safe_redirect( es_get_success_auth_redirect_url() );
 		die;
+	}
+
+	/**
+	 * Return the OAuth callback parameters of the current request.
+	 *
+	 * Only the provider response is read from the URL. The app credentials and
+	 * the redirect URL always come from the plugin settings.
+	 *
+	 * @return array
+	 */
+	public static function get_social_login_request_data() {
+		$data = array();
+		$keys = array( 'code', 'state', 'context', 'error', 'error_code', 'error_message', 'error_description' );
+
+		foreach ( $keys as $key ) {
+			if ( isset( $_GET[ $key ] ) && is_scalar( $_GET[ $key ] ) ) {
+				$data[ $key ] = es_clean( wp_unslash( $_GET[ $key ] ) );
+			}
+		}
+
+		return $data;
 	}
 
 	/**

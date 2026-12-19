@@ -41,15 +41,17 @@ class Es_Properties_Archive_Page extends Es_Entities_Archive_Page {
                 $post = get_post( $post_id );
                 $property = es_get_property( $post_id );
 
-                if ( $post->post_type == $property::get_post_type_name() ) {
+                if ( ! $post || $post->post_type != $property::get_post_type_name() ) {
+                    $response = es_notification_ajax_response( __( 'Invalid post type.', 'es' ), 'error' );
+                } else if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+                    $response = es_notification_ajax_response( __( 'You haven\'t permissions to do this action', 'es' ), 'error' );
+                } else {
                     ob_start();
                     es_load_template( 'admin/properties-archive/quick-edit.php', array(
                         'property' => $property,
                         'post' => $post,
                     ) );
                     $response = ob_get_clean();
-                } else {
-                    $response = es_notification_ajax_response( __( 'Invalid post type.', 'es' ), 'error' );
                 }
             } else {
                 $response = es_notification_ajax_response( __( 'Post ID is empty', 'es' ), 'error' );
@@ -67,7 +69,7 @@ class Es_Properties_Archive_Page extends Es_Entities_Archive_Page {
      * @return void
      */
     public static function ajax_quick_edit_bulk_form() {
-        if ( check_ajax_referer( 'es_property_quick_edit_bulk_form', 'nonce', false ) ) {
+        if ( check_ajax_referer( 'es_property_quick_edit_bulk_form', 'nonce', false ) && current_user_can( 'edit_es_properties' ) ) {
             ob_start();
             es_load_template( 'admin/properties-archive/quick-edit-bulk.php' );
             $response = ob_get_clean();

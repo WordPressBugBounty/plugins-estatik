@@ -37,6 +37,75 @@ class Es_Dashboard_Page {
      */
     public static function get_changelog() {
         return array(
+            '4.3.10' => array(
+                'date' => _x( 'December, 18, 2026', 'changelog', 'es' ),
+                'changes' => array(
+                    array(
+                        'text' => _x( 'Social login settings security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'XSS protection in listing shortcodes and templates improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Estatik blocks output security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Access checks in the property quick edit form improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Listing fields saving security improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Permission checks in listing bulk actions improved (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PHP warning in the fields builder form fixed (All versions)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Requests screens security improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Access to requests restricted to their recipients and administrators (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Front-end listing and agency saving security improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Agent user linking and deletion security improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Bulk publish now respects manual listing approval (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PayPal payment return security improved (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'PHP 8.5 deprecation notice in QR code generation fixed (Pro & Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'MLS settings security improved (Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                    array(
+                        'text' => _x( 'Listing bulk delete removes only attachments the user may delete (Premium)', 'changelog', 'es' ),
+                        'label' => 'bugfix',
+                    ),
+                ),
+            ),
             '4.3.9' => array(
                 'date' => _x( 'December, 11, 2026', 'changelog', 'es' ),
                 'changes' => array(

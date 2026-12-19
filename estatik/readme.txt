@@ -176,6 +176,25 @@ Your listings and plugin configuration will be safe.
 
 == Changelog ==
 
+= 4.3.10 (December 18, 2026) =
+
+FIX: Social login settings security improved (All versions)  
+FIX: XSS protection in listing shortcodes and templates improved (All versions)  
+FIX: Estatik blocks output security improved (All versions)  
+FIX: Access checks in the property quick edit form improved (All versions)  
+FIX: Listing fields saving security improved (All versions)  
+FIX: Permission checks in listing bulk actions improved (All versions)  
+FIX: PHP warning in the fields builder form fixed (All versions)  
+FIX: Requests screens security improved (Pro & Premium)  
+FIX: Access to requests restricted to their recipients and administrators (Pro & Premium)  
+FIX: Front-end listing and agency saving security improved (Pro & Premium)  
+FIX: Agent user linking and deletion security improved (Pro & Premium)  
+FIX: Bulk publish now respects manual listing approval (Pro & Premium)  
+FIX: PayPal payment return security improved (Pro & Premium)  
+FIX: PHP 8.5 deprecation notice in QR code generation fixed (Pro & Premium)  
+FIX: MLS settings security improved (Premium)  
+FIX: Listing bulk delete removes only attachments the user may delete (Premium)
+
 = 4.3.9 (December 11, 2026) =
 
 FIX: Google Maps scripts are now loaded only on pages with a map (All versions)  

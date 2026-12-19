@@ -31,11 +31,11 @@ class Es_Assets {
 
 		wp_localize_script( 'es-admin', 'Estatik', array(
 			'nonces' => array(
-				'dismiss_notice_nonce' => wp_create_nonce( 'es_dismiss_notices' ),
-				'save_field_nonce' => wp_create_nonce( 'es_save_field' ),
-				'get_terms_creator_nonce' => wp_create_nonce( 'es_get_terms_creator' ),
-				'quick_edit_nonce' => wp_create_nonce( 'es_property_quick_edit_form' ),
-				'quick_edit_bulk_nonce' => wp_create_nonce( 'es_property_quick_edit_bulk_form' ),
+				'dismiss_notice_nonce' => current_user_can( 'manage_options' ) ? wp_create_nonce( 'es_dismiss_notices' ) : '',
+				'save_field_nonce' => current_user_can( 'manage_options' ) ? wp_create_nonce( 'es_save_field' ) : '',
+				'get_terms_creator_nonce' => current_user_can( 'manage_options' ) ? wp_create_nonce( 'es_get_terms_creator' ) : '',
+				'quick_edit_nonce' => current_user_can( 'edit_es_properties' ) ? wp_create_nonce( 'es_property_quick_edit_form' ) : '',
+				'quick_edit_bulk_nonce' => current_user_can( 'edit_es_properties' ) ? wp_create_nonce( 'es_property_quick_edit_bulk_form' ) : '',
 				'nonce_locations' => wp_create_nonce( 'es_get_locations' ),
 			),
 		) );

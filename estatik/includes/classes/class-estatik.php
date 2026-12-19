@@ -13,7 +13,7 @@ class Estatik {
      * @var Estatik
      */
     protected static $_instance;
-    const VERSION = '4.3.9';
+    const VERSION = '4.3.10';
     const TYPE = 'simple';
 
     /**

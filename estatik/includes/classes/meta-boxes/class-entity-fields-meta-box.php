@@ -79,13 +79,17 @@ abstract class Es_Entity_Fields_Meta_Box {
 	 */
 	public static function save_entity( $post_id ) {
 
+		// Autosaves, revisions and auto-drafts (created by a plain GET request on the "Add new" screen) are not saved from the request.
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || 'auto-draft' === get_post_status( $post_id ) ) {
+			return;
+		}
+
 		// check user capabilities
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 
-		$data = ! empty( $_GET['es_' . static::get_entity_name()] ) ? $_GET['es_' . static::get_entity_name()] : null;
-		$data = ! empty( $_POST['es_' . static::get_entity_name()] ) ? $_POST['es_' . static::get_entity_name()] : $data;
+		$data = ! empty( $_POST['es_' . static::get_entity_name()] ) ? $_POST['es_' . static::get_entity_name()] : null;
 
 		if ( $data ) {
 			$entity = es_get_entity( static::get_entity_name(), $post_id );
